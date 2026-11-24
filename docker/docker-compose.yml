@@ -1,0 +1,40 @@
+services:
+  namenode:
+    image: apache/hadoop:3
+    user: root
+    platform: linux/amd64
+    hostname: namenode
+    command: ["/bin/bash", "-c", "[ -f /tmp/hadoop-root/dfs/name/current/VERSION ] || hdfs namenode -format -force -nonInteractive; hdfs namenode"]
+    ports:
+      - "9870:9870"   # web UI
+      - "9000:9000"   # HDFS
+    environment:
+      ENSURE_NAMENODE_DIR: "/tmp/hadoop-root/dfs/name"   # formats on first run
+      CORE-SITE.XML_fs.defaultFS: "hdfs://namenode:9000"
+      HDFS-SITE.XML_dfs.namenode.name.dir: "/tmp/hadoop-root/dfs/name"
+      HDFS-SITE.XML_dfs.replication: "1"   # one datanode, so one copy
+    volumes:
+      - namenode_data:/tmp/hadoop-root/dfs/name
+  datanode:
+    image: apache/hadoop:3
+    user: root
+    platform: linux/amd64
+    hostname: datanode
+    command: [ "hdfs", "datanode" ]
+    depends_on:
+      - namenode
+    environment:
+      CORE-SITE.XML_fs.defaultFS: "hdfs://namenode:9000"
+      HDFS-SITE.XML_dfs.datanode.data.dir: "/tmp/hadoop-root/dfs/data"
+      HDFS-SITE.XML_dfs.replication: "1"
+    volumes:
+      - datanode_data:/tmp/hadoop-root/dfs/data
+  jupyter:
+    image: jupyter/pyspark-notebook
+    ports:
+      - "8888:8888"
+    volumes:
+      - ../notebooks:/home/jovyan/work
+volumes:
+  namenode_data:
+  datanode_data:
