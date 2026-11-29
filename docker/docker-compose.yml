@@ -12,7 +12,7 @@ services:
       ENSURE_NAMENODE_DIR: "/tmp/hadoop-root/dfs/name"   # formats on first run
       CORE-SITE.XML_fs.defaultFS: "hdfs://namenode:9000"
       HDFS-SITE.XML_dfs.namenode.name.dir: "/tmp/hadoop-root/dfs/name"
-      HDFS-SITE.XML_dfs.replication: "1"   # one datanode, so one copy
+      HDFS-SITE.XML_dfs.replication: "2"
     volumes:
       - namenode_data:/tmp/hadoop-root/dfs/name
   datanode:
@@ -26,11 +26,25 @@ services:
     environment:
       CORE-SITE.XML_fs.defaultFS: "hdfs://namenode:9000"
       HDFS-SITE.XML_dfs.datanode.data.dir: "/tmp/hadoop-root/dfs/data"
-      HDFS-SITE.XML_dfs.replication: "1"
+      HDFS-SITE.XML_dfs.replication: "2"
     volumes:
       - datanode_data:/tmp/hadoop-root/dfs/data
+  datanode2:
+    image: apache/hadoop:3
+    user: root
+    platform: linux/amd64
+    hostname: datanode2
+    command: [ "hdfs", "datanode" ]
+    depends_on:
+      - namenode
+    environment:
+      CORE-SITE.XML_fs.defaultFS: "hdfs://namenode:9000"
+      HDFS-SITE.XML_dfs.datanode.data.dir: "/tmp/hadoop-root/dfs/data"
+      HDFS-SITE.XML_dfs.replication: "2"
+    volumes:
+      - datanode2_data:/tmp/hadoop-root/dfs/data
   jupyter:
-    image: jupyter/pyspark-notebook
+    image: jupyter/pyspark-notebook:spark-3.5.0
     ports:
       - "8888:8888"
     volumes:
@@ -38,3 +52,4 @@ services:
 volumes:
   namenode_data:
   datanode_data:
+  datanode2_data:
