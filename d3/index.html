@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Route efficiency (D3)</title>
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  .tip { position: absolute; background: white; border: 1px solid #ccc; padding: 6px 8px;
+         font-size: 12px; pointer-events: none; opacity: 0; }
+  circle { stroke: #333; stroke-width: 0.5; }
+</style>
+</head>
+<body>
+<h2>Route efficiency: speed vs congestion</h2>
+<p>Each bubble is a route. Size = number of segments, colour = share of heavy congestion. Hover for details.</p>
+<label>Minimum segments per route: <span id="minVal">100</span></label><br>
+<input type="range" id="minN" min="50" max="600" step="50" value="100" style="width:300px">
+<div id="chart"></div>
+<div class="tip" id="tip"></div>
+<script>
+const W = 800, H = 500, M = {top: 20, right: 30, bottom: 50, left: 60};
+const svg = d3.select("#chart").append("svg").attr("width", W).attr("height", H);
+const g = svg.append("g").attr("transform", `translate(${M.left},${M.top})`);
+const w = W - M.left - M.right, h = H - M.top - M.bottom;
+const tip = d3.select("#tip");
+
+d3.csv("../notebooks/dashboard_data/routes.csv", d3.autoType).then(data => {
+  data.forEach(d => d.route_no = String(d.route_no));
+  const base = data.filter(d => d.n >= 50);
+  const x = d3.scaleLinear().domain(d3.extent(base, d => d.avg_speed)).nice().range([0, w]);
+  const y = d3.scaleLinear().domain(d3.extent(base, d => d.avg_sri)).nice().range([h, 0]);
+  const r = d3.scaleSqrt().domain([0, d3.max(data, d => d.n)]).range([2, 22]);
+  const color = d3.scaleSequential(d3.interpolateReds).domain([0, d3.max(data, d => d.heavy_share)]);
+
+  g.append("g").attr("transform", `translate(0,${h})`).call(d3.axisBottom(x));
+  g.append("g").call(d3.axisLeft(y));
+  g.append("text").attr("x", w / 2).attr("y", h + 40).attr("text-anchor", "middle").text("Average speed (km/h)");
+  g.append("text").attr("transform", "rotate(-90)").attr("x", -h / 2).attr("y", -45)
+   .attr("text-anchor", "middle").text("Average SRI (higher = more congested)");
+
+  function draw(minN) {
+    const shown = data.filter(d => d.n >= minN);
+    g.selectAll("circle").data(shown, d => d.route_no)
+      .join(
+        enter => enter.append("circle").attr("r", 0)
+          .call(e => e.transition().duration(500).attr("r", d => r(d.n))),
+        update => update,
+        exit => exit.transition().duration(300).attr("r", 0).remove()
+      )
+      .attr("cx", d => x(d.avg_speed)).attr("cy", d => y(d.avg_sri))
+      .attr("fill", d => color(d.heavy_share)).attr("opacity", 0.8)
+      .on("mouseover", (event, d) => tip.style("opacity", 1).html(
+          `<b>Route ${d.route_no}</b><br>Speed: ${d.avg_speed.toFixed(1)} km/h<br>` +
+          `SRI: ${d.avg_sri.toFixed(2)}<br>Heavy congestion: ${(d.heavy_share * 100).toFixed(1)}%<br>Segments: ${d.n}`))
+      .on("mousemove", event => tip.style("left", (event.pageX + 12) + "px").style("top", (event.pageY - 20) + "px"))
+      .on("mouseout", () => tip.style("opacity", 0));
+  }
+  draw(100);
+  d3.select("#minN").on("input", function () {
+    d3.select("#minVal").text(this.value);
+    draw(+this.value);
+  });
+});
+</script>
+</body>
+</html>
