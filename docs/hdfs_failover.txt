@@ -1,0 +1,9 @@
+== Stopping docker-datanode-1 ==
+docker-datanode-1
+Live datanodes (2):
+== Reading raw CSV with one node down ==
+   66977
+== Reading a Parquet file with one node down ==
+  728560
+== Restarting docker-datanode-1 ==
+docker-datanode-1
