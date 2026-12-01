@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Congestion network map (D3)</title>
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  .tip { position: absolute; background: white; border: 1px solid #ccc; padding: 6px 8px;
+         font-size: 12px; pointer-events: none; opacity: 0; }
+  line { stroke-linecap: round; }
+  circle { fill: #555; stroke: white; stroke-width: 0.5; }
+</style>
+</head>
+<body>
+<h2>Congestion hotspots across the bus network</h2>
+<p>Dots are stops, lines are segments between consecutive stops. Line colour = average SRI (red = congested),
+   line width = number of observations. Drag stops, scroll to zoom, hover a segment for details.</p>
+<label>Show segments with average SRI above: <span id="sriVal">3</span></label><br>
+<input type="range" id="minSri" min="-10" max="8" step="1" value="3" style="width:300px">
+<div id="chart"></div>
+<div class="tip" id="tip"></div>
+<script>
+const W = 1000, H = 700;
+const svg = d3.select("#chart").append("svg").attr("width", W).attr("height", H)
+  .style("border", "1px solid #eee");
+const zoomLayer = svg.append("g");
+svg.call(d3.zoom().scaleExtent([0.2, 8]).on("zoom", e => zoomLayer.attr("transform", e.transform)));
+const tip = d3.select("#tip");
+
+d3.csv("../notebooks/dashboard_data/segments.csv", d3.autoType).then(segs => {
+  segs.forEach(d => { d.source = String(d.stop_id_from); d.target = String(d.stop_id_to); });
+  const ids = new Set(); segs.forEach(d => { ids.add(d.source); ids.add(d.target); });
+  const nodes = Array.from(ids, id => ({id}));
+
+  const color = d3.scaleSequential(t => d3.interpolateRdYlGn(1 - t)).domain([-6, 6]).clamp(true);
+  const width = d3.scaleSqrt().domain([0, d3.max(segs, d => d.n)]).range([0.8, 6]);
+
+  const sim = d3.forceSimulation(nodes)
+    .force("link", d3.forceLink(segs).id(d => d.id).distance(12).strength(1))
+    .force("charge", d3.forceManyBody().strength(-12))
+    .force("center", d3.forceCenter(W / 2, H / 2))
+    .force("x", d3.forceX(W / 2).strength(0.03))
+    .force("y", d3.forceY(H / 2).strength(0.03));
+
+  const link = zoomLayer.append("g").selectAll("line").data(segs).join("line")
+    .attr("stroke", d => color(d.avg_sri)).attr("stroke-width", d => width(d.n))
+    .on("mouseover", (event, d) => tip.style("opacity", 1).html(
+        `<b>${d.source} &rarr; ${d.target}</b><br>Avg SRI: ${d.avg_sri.toFixed(2)}<br>` +
+        `Avg speed: ${d.avg_speed.toFixed(1)} km/h<br>Heavy congestion: ${(d.heavy_share * 100).toFixed(0)}%<br>` +
+        `Observations: ${d.n}<br>Routes: ${d.routes}`))
+    .on("mousemove", e => tip.style("left", (e.pageX + 12) + "px").style("top", (e.pageY - 20) + "px"))
+    .on("mouseout", () => tip.style("opacity", 0));
+
+  const node = zoomLayer.append("g").selectAll("circle").data(nodes).join("circle").attr("r", 2.5)
+    .call(d3.drag()
+      .on("start", (e, d) => { if (!e.active) sim.alphaTarget(0.3).restart(); d.fx = d.x; d.fy = d.y; })
+      .on("drag", (e, d) => { d.fx = e.x; d.fy = e.y; })
+      .on("end", (e, d) => { if (!e.active) sim.alphaTarget(0); d.fx = null; d.fy = null; }));
+  node.append("title").text(d => "Stop " + d.id);
+
+  sim.on("tick", () => {
+    link.attr("x1", d => d.source.x).attr("y1", d => d.source.y)
+        .attr("x2", d => d.target.x).attr("y2", d => d.target.y);
+    node.attr("cx", d => d.x).attr("cy", d => d.y);
+  });
+
+  function filter(v) {
+    d3.select("#sriVal").text(v);
+    link.attr("opacity", d => d.avg_sri >= v ? 1 : 0.06)
+        .attr("stroke-width", d => d.avg_sri >= v ? width(d.n) + 1.5 : width(d.n));
+  }
+  filter(3);
+  d3.select("#minSri").on("input", function () { filter(+this.value); });
+});
+</script>
+</body>
+</html>
