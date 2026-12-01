@@ -1,0 +1,77 @@
+FSCK started by root (auth:SIMPLE) from /172.19.0.2 for path /data at Tue Dec 01 11:51:36 UTC 2026
+
+/data <dir>
+/data/clean <dir>
+/data/clean/gtfs_clean <dir>
+/data/clean/gtfs_clean/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/data/clean/gtfs_clean/part-00000-e4671201-eae1-4b24-867d-fe0785c37409-c000.snappy.parquet 723703 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-1800215133-172.19.0.2-1795512399920:blk_1073741830_1006 len=723703 Live_repl=2  [DatanodeInfoWithStorage[172.19.0.4:9866,DS-bdb4f6d8-016b-4539-91ab-9f6118183171,DISK], DatanodeInfoWithStorage[172.19.0.5:9866,DS-3c024471-1957-4924-bf64-5d2477637c95,DISK]]
+
+/data/clean/gtfs_clean/part-00001-e4671201-eae1-4b24-867d-fe0785c37409-c000.snappy.parquet 733445 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-1800215133-172.19.0.2-1795512399920:blk_1073741831_1007 len=733445 Live_repl=2  [DatanodeInfoWithStorage[172.19.0.4:9866,DS-bdb4f6d8-016b-4539-91ab-9f6118183171,DISK], DatanodeInfoWithStorage[172.19.0.5:9866,DS-3c024471-1957-4924-bf64-5d2477637c95,DISK]]
+
+/data/clean/gtfs_partitioned <dir>
+/data/clean/gtfs_partitioned/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/data/clean/gtfs_partitioned/time_window=evening <dir>
+/data/clean/gtfs_partitioned/time_window=evening/part-00000-243d79dc-7002-487a-a314-ec481da452b6.c000.snappy.parquet 337132 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-1800215133-172.19.0.2-1795512399920:blk_1073741833_1009 len=337132 Live_repl=2  [DatanodeInfoWithStorage[172.19.0.4:9866,DS-bdb4f6d8-016b-4539-91ab-9f6118183171,DISK], DatanodeInfoWithStorage[172.19.0.5:9866,DS-3c024471-1957-4924-bf64-5d2477637c95,DISK]]
+
+/data/clean/gtfs_partitioned/time_window=midday <dir>
+/data/clean/gtfs_partitioned/time_window=midday/part-00000-243d79dc-7002-487a-a314-ec481da452b6.c000.snappy.parquet 418152 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-1800215133-172.19.0.2-1795512399920:blk_1073741835_1011 len=418152 Live_repl=2  [DatanodeInfoWithStorage[172.19.0.4:9866,DS-bdb4f6d8-016b-4539-91ab-9f6118183171,DISK], DatanodeInfoWithStorage[172.19.0.5:9866,DS-3c024471-1957-4924-bf64-5d2477637c95,DISK]]
+
+/data/clean/gtfs_partitioned/time_window=midday/part-00001-243d79dc-7002-487a-a314-ec481da452b6.c000.snappy.parquet 394544 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-1800215133-172.19.0.2-1795512399920:blk_1073741832_1008 len=394544 Live_repl=2  [DatanodeInfoWithStorage[172.19.0.4:9866,DS-bdb4f6d8-016b-4539-91ab-9f6118183171,DISK], DatanodeInfoWithStorage[172.19.0.5:9866,DS-3c024471-1957-4924-bf64-5d2477637c95,DISK]]
+
+/data/clean/gtfs_partitioned/time_window=morning <dir>
+/data/clean/gtfs_partitioned/time_window=morning/part-00000-243d79dc-7002-487a-a314-ec481da452b6.c000.snappy.parquet 4135 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-1800215133-172.19.0.2-1795512399920:blk_1073741836_1012 len=4135 Live_repl=2  [DatanodeInfoWithStorage[172.19.0.4:9866,DS-bdb4f6d8-016b-4539-91ab-9f6118183171,DISK], DatanodeInfoWithStorage[172.19.0.5:9866,DS-3c024471-1957-4924-bf64-5d2477637c95,DISK]]
+
+/data/clean/gtfs_partitioned/time_window=morning/part-00001-243d79dc-7002-487a-a314-ec481da452b6.c000.snappy.parquet 355041 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-1800215133-172.19.0.2-1795512399920:blk_1073741834_1010 len=355041 Live_repl=2  [DatanodeInfoWithStorage[172.19.0.4:9866,DS-bdb4f6d8-016b-4539-91ab-9f6118183171,DISK], DatanodeInfoWithStorage[172.19.0.5:9866,DS-3c024471-1957-4924-bf64-5d2477637c95,DISK]]
+
+/data/raw <dir>
+/data/raw/gtfs-data.csv 8167592 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-1800215133-172.19.0.2-1795512399920:blk_1073741825_1001 len=8167592 Live_repl=2  [DatanodeInfoWithStorage[172.19.0.4:9866,DS-bdb4f6d8-016b-4539-91ab-9f6118183171,DISK], DatanodeInfoWithStorage[172.19.0.5:9866,DS-3c024471-1957-4924-bf64-5d2477637c95,DISK]]
+
+
+Status: HEALTHY
+ Number of data-nodes:	2
+ Number of racks:		1
+ Total dirs:			8
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	11133744 B
+ Total files:	10
+ Total blocks (validated):	8 (avg. block size 1391718 B)
+ Minimally replicated blocks:	8 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	2
+ Average block replication:	2.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+ Blocks queued for replication:	0
+FSCK ended at Tue Dec 01 11:51:36 UTC 2026 in 109 milliseconds
+
+
+The filesystem under path '/data' is HEALTHY
