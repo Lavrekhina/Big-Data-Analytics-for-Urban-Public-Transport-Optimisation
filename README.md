@@ -12,7 +12,7 @@ statistical and Bayesian analysis, a Dash dashboard, a Bokeh chart and D3.js vis
 | `docker/docker-compose.yml` | HDFS namenode, 2 datanodes, Jupyter (PySpark 3.5) |
 | `notebooks/01_data_cleaning.ipynb` | Ingest from HDFS, type casting, `trip_id` parsing, missing-value removal, 3–120 km/h speed filter, `time_window` from arrival time, Parquet output |
 | `notebooks/02_eda.ipynb` | EDA, RDD step (segments per route), Spark SQL queries, charts |
-| `notebooks/03_model.ipynb` | MLlib congestion classifier (RF vs logistic regression, class weights) and speed regression (RF vs linear vs baseline) |
+| `notebooks/03_model.ipynb` | MLlib congestion classifier (RF tuned with grouped 3-fold CrossValidator vs logistic regression vs majority baseline, class weights, per-class F1) and speed regression (RF vs linear vs baseline), on a train/test split grouped by segment |
 | `notebooks/04_stats.ipynb` | Kruskal-Wallis, chi-square, Mann-Whitney, Spearman correlations (seaborn heatmap), Bayesian Beta-Binomial models |
 | `notebooks/05_export.ipynb` | Aggregates for the dashboard and D3, time-window partitioned Parquet |
 | `notebooks/06_python_stack.ipynb` | Dask parallel ingest, seaborn charts, scikit-learn baseline |
@@ -86,8 +86,8 @@ docker compose down -v     # also deletes HDFS volumes
 
 ## Key results
 - Cleaning: 66,913 rows in; 32 self-loops, 449 rows with missing values and 1,789 infinite or implausible speeds removed; 64,643 remain
-- Classifier (RF, class-weighted, no SRI/speed leakage): accuracy 0.372, weighted F1 0.374, heavy congestion recall 55%
-- Regression (RF, speed): RMSE 14.93 km/h vs 16.14 baseline, R² 0.145
+- Classifier (tuned RF, class-weighted, no SRI/speed leakage, split grouped by segment): accuracy 0.356, weighted F1 0.366, macro F1 0.331 vs majority baseline accuracy 0.368, macro F1 0.134. A random row split gives 0.471 accuracy, so segment leakage inflates scores
+- Regression (RF, speed, grouped split): RMSE 15.76 km/h vs 16.12 baseline, R² 0.044
 - Route effect on SRI (Kruskal-Wallis ε² = 0.087) is about 7x the time-window effect on speed (ε² ≈ 0.012)
 - Route 111: P(heavy congestion) = 41% [95% CrI 37–45%], the highest of all routes
 
