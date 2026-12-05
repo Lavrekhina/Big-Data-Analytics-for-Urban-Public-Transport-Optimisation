@@ -24,7 +24,7 @@ statistical and Bayesian analysis, a Dash dashboard, a Bokeh chart and D3.js vis
 | `docs/` | HDFS evidence: `fsck` report and failover test |
 
 ## Requirements
-- Docker Desktop with Docker Compose v2 (allocate at least 4 GB memory)
+- Docker Desktop with Docker Compose v2 (allocate at least 6 GB memory; notebook 03 uses a 2 GB Spark driver)
 - Python 3.11+ on the host for the dashboard (`pip install -r requirements.txt`)
 - `gtfs-data.csv` in `data/` (not committed; see `.gitignore`)
 
@@ -86,7 +86,7 @@ docker compose down -v     # also deletes HDFS volumes
 
 ## Key results
 - Cleaning: 66,913 rows in; 32 self-loops, 449 rows with missing values and 1,789 infinite or implausible speeds removed; 64,643 remain
-- Classifier (tuned RF, class-weighted, no SRI/speed leakage, split grouped by segment): accuracy 0.356, weighted F1 0.366, macro F1 0.331 vs majority baseline accuracy 0.368, macro F1 0.134. A random row split gives 0.471 accuracy, so segment leakage inflates scores
+- Classifier (tuned RF, class-weighted, no SRI/speed leakage, split grouped by segment): accuracy 0.348, weighted F1 0.358, macro F1 0.326 vs majority baseline accuracy 0.368, macro F1 0.134. A random row split gives 0.447 accuracy, so segment leakage inflates scores
 - Regression (RF, speed, grouped split): RMSE 15.76 km/h vs 16.12 baseline, R² 0.044
 - Route effect on SRI (Kruskal-Wallis ε² = 0.087) is about 7x the time-window effect on speed (ε² ≈ 0.012)
 - Route 111: P(heavy congestion) = 41% [95% CrI 37–45%], the highest of all routes
