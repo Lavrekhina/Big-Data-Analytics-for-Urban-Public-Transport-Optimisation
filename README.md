@@ -93,4 +93,3 @@ docker compose down -v     # also deletes HDFS volumes
 
 ## Notes
 - The dataset has no stop coordinates, so the D3 network map is topological, not geographic.
-- AI assistance (Claude) was used for parts of the code; see the AI use log in the report.
