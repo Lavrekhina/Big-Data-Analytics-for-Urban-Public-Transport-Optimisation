@@ -4,7 +4,7 @@ Analysing Congestion, Service Reliability, Route Efficiency and Temporal Transpo
 
 An end-to-end big data pipeline on a GTFS-derived bus segment dataset (Pune, PMPML):
 HDFS storage in Docker, PySpark cleaning (DataFrames, RDDs, Spark SQL), Spark MLlib models,
-statistical and Bayesian analysis, a Dash dashboard and D3.js visualisations.
+statistical and Bayesian analysis, a Dash dashboard, a Bokeh chart and D3.js visualisations.
 
 ## Repository structure
 | Path | Contents |
@@ -16,6 +16,7 @@ statistical and Bayesian analysis, a Dash dashboard and D3.js visualisations.
 | `notebooks/04_stats.ipynb` | Kruskal-Wallis, chi-square, Mann-Whitney, Bayesian Beta-Binomial models |
 | `notebooks/05_export.ipynb` | Aggregates for the dashboard and D3, time-window partitioned Parquet |
 | `notebooks/06_python_stack.ipynb` | Dask parallel ingest, seaborn charts, scikit-learn baseline |
+| `notebooks/07_bokeh.ipynb` | Bokeh interactive chart: route speed vs median SRI per time window (dropdown, hover, zoom), saved to `notebooks/figures/bokeh_route_windows.html` |
 | `notebooks/figures/` | Saved figures used in the report |
 | `notebooks/dashboard_data/` | Small CSV aggregates exported from Spark |
 | `dashboard/app.py` | Dash dashboard (hotspot heatmap, route efficiency, hourly congestion mix) |
@@ -50,7 +51,7 @@ mkdir -p ../notebooks/data && cp ../data/gtfs-data.csv ../notebooks/data/
 
 ### 3. Run the notebooks in order
 Open Jupyter at http://localhost:8888 (token: `docker compose logs jupyter | grep token`).
-Notebooks are mounted at `/home/jovyan/work`. Run `01` to `06` in order with
+Notebooks are mounted at `/home/jovyan/work`. Run `01` to `07` in order with
 **Kernel → Restart Kernel and Run All Cells**. Notebook 01 writes the cleaned Parquet to
 `hdfs://namenode:9000/data/clean/gtfs_clean`, which the others read.
 HDFS web UI: http://localhost:9870
