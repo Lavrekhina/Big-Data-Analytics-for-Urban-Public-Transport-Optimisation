@@ -85,10 +85,10 @@ docker compose down -v     # also deletes HDFS volumes
 
 ## Key results
 - Cleaning: 66,913 rows in; 32 self-loops, 449 rows with missing values and 1,789 infinite or implausible speeds removed; 64,643 remain
-- Classifier (RF, class-weighted, no SRI/speed leakage): accuracy 0.381, weighted F1 0.381, heavy congestion recall 56%
-- Regression (RF, speed): RMSE 15.06 km/h vs 16.29 baseline, R² 0.145
-- Route effect on SRI (Kruskal-Wallis ε² = 0.086) is about 8x the time-of-day effect (ε² ≈ 0.01)
-- Route 111: P(heavy congestion) = 41% [95% CrI 37–46%], the highest of all routes
+- Classifier (RF, class-weighted, no SRI/speed leakage): accuracy 0.372, weighted F1 0.374, heavy congestion recall 55%
+- Regression (RF, speed): RMSE 14.93 km/h vs 16.14 baseline, R² 0.145
+- Route effect on SRI (Kruskal-Wallis ε² = 0.087) is about 7x the time-window effect on speed (ε² ≈ 0.012)
+- Route 111: P(heavy congestion) = 41% [95% CrI 37–45%], the highest of all routes
 
 ## Notes
 - The dataset has no stop coordinates, so the D3 network map is topological, not geographic.
