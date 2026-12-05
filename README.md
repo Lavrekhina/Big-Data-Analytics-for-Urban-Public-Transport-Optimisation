@@ -13,7 +13,7 @@ statistical and Bayesian analysis, a Dash dashboard, a Bokeh chart and D3.js vis
 | `notebooks/01_data_cleaning.ipynb` | Ingest from HDFS, type casting, `trip_id` parsing, missing-value removal, 3–120 km/h speed filter, `time_window` from arrival time, Parquet output |
 | `notebooks/02_eda.ipynb` | EDA, RDD step (segments per route), Spark SQL queries, charts |
 | `notebooks/03_model.ipynb` | MLlib congestion classifier (RF vs logistic regression, class weights) and speed regression (RF vs linear vs baseline) |
-| `notebooks/04_stats.ipynb` | Kruskal-Wallis, chi-square, Mann-Whitney, Bayesian Beta-Binomial models |
+| `notebooks/04_stats.ipynb` | Kruskal-Wallis, chi-square, Mann-Whitney, Spearman correlations (seaborn heatmap), Bayesian Beta-Binomial models |
 | `notebooks/05_export.ipynb` | Aggregates for the dashboard and D3, time-window partitioned Parquet |
 | `notebooks/06_python_stack.ipynb` | Dask parallel ingest, seaborn charts, scikit-learn baseline |
 | `notebooks/07_bokeh.ipynb` | Bokeh interactive chart: route speed vs median SRI per time window (dropdown, hover, zoom), saved to `notebooks/figures/bokeh_route_windows.html` |
