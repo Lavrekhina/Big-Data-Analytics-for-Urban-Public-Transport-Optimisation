@@ -1,46 +1,46 @@
 dep_hour,Degree_of_congestion,count
 18,Mild congestion,763
 15,Heavy congestion,9
-17,Very smooth,2312
-16,Heavy congestion,164
+17,Very smooth,2303
+16,Heavy congestion,162
 15,Very smooth,10
-13,Mild congestion,3472
-17,Smooth,2842
-12,Mild congestion,361
+13,Mild congestion,3469
+17,Smooth,2837
+12,Mild congestion,360
 18,Smooth,941
-17,Mild congestion,2196
+17,Mild congestion,2189
 18,Very smooth,890
-17,Heavy congestion,1272
+17,Heavy congestion,1266
 11,Very smooth,15
 12,Heavy congestion,214
 11,Smooth,16
-8,Very smooth,3957
-13,Very smooth,4478
+8,Very smooth,3952
+13,Very smooth,4476
 16,Mild congestion,261
 14,Smooth,7206
 14,Very smooth,6704
 18,Heavy congestion,390
-13,Heavy congestion,2149
-16,Smooth,330
+13,Heavy congestion,2144
+16,Smooth,328
 14,Heavy congestion,2663
 9,Very smooth,1559
 15,Mild congestion,11
-8,Mild congestion,1598
+8,Mild congestion,1597
 12,Very smooth,395
 11,Mild congestion,8
-13,Smooth,5013
+13,Smooth,5010
 15,Smooth,3
-16,Very smooth,360
+16,Very smooth,359
 14,Mild congestion,4780
 12,Smooth,535
 6,Smooth,11
 11,Heavy congestion,9
-8,Smooth,3398
+8,Smooth,3396
 5,Very smooth,4
 9,Smooth,1426
 5,Mild congestion,4
 7,Very smooth,192
-8,Heavy congestion,598
+8,Heavy congestion,597
 7,Heavy congestion,20
 9,Heavy congestion,238
 7,Smooth,147

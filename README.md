@@ -10,7 +10,7 @@ statistical and Bayesian analysis, a Dash dashboard and D3.js visualisations.
 | Path | Contents |
 |---|---|
 | `docker/docker-compose.yml` | HDFS namenode, 2 datanodes, Jupyter (PySpark 3.5) |
-| `notebooks/01_data_cleaning.ipynb` | Ingest from HDFS, type casting, `trip_id` parsing, 3–120 km/h speed filter, Parquet output |
+| `notebooks/01_data_cleaning.ipynb` | Ingest from HDFS, type casting, `trip_id` parsing, missing-value removal, 3–120 km/h speed filter, `time_window` from arrival time, Parquet output |
 | `notebooks/02_eda.ipynb` | EDA, RDD step (segments per route), Spark SQL queries, charts |
 | `notebooks/03_model.ipynb` | MLlib congestion classifier (RF vs logistic regression, class weights) and speed regression (RF vs linear vs baseline) |
 | `notebooks/04_stats.ipynb` | Kruskal-Wallis, chi-square, Mann-Whitney, Bayesian Beta-Binomial models |
@@ -84,11 +84,11 @@ docker compose down -v     # also deletes HDFS volumes
 ```
 
 ## Key results
-- Cleaning: 2,183 rows with missing, infinite or implausible speeds removed; 64,698 remain
-- Classifier (RF, class-weighted, no SRI/speed leakage): accuracy 0.381, weighted F1 0.381, heavy congestion recall 56%
-- Regression (RF, speed): RMSE 15.06 km/h vs 16.29 baseline, R² 0.145
-- Route effect on SRI (Kruskal-Wallis ε² = 0.086) is about 8x the time-of-day effect (ε² ≈ 0.01)
-- Route 111: P(heavy congestion) = 41% [95% CrI 37–46%], the highest of all routes
+- Cleaning: 66,913 rows in; 32 self-loops, 449 rows with missing values and 1,789 infinite or implausible speeds removed; 64,643 remain
+- Classifier (RF, class-weighted, no SRI/speed leakage): accuracy 0.372, weighted F1 0.374, heavy congestion recall 55%
+- Regression (RF, speed): RMSE 14.93 km/h vs 16.14 baseline, R² 0.145
+- Route effect on SRI (Kruskal-Wallis ε² = 0.087) is about 7x the time-window effect on speed (ε² ≈ 0.012)
+- Route 111: P(heavy congestion) = 41% [95% CrI 37–45%], the highest of all routes
 
 ## Notes
 - The dataset has no stop coordinates, so the D3 network map is topological, not geographic.
