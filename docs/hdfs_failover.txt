@@ -1,11 +1,11 @@
-== HDFS failover test, 2026-12-06 12:42:50 UTC ==
+== HDFS failover test, 2026-12-06 12:47:50 UTC ==
 
 == 1. Before: both datanodes live ==
 Live datanodes (2):
 Block locations of the raw CSV:
 /data/raw/gtfs-data.csv 8167592 bytes, replicated: replication=2, 1 block(s):  OK
-0. blk_1073741825_1001 len=8167592 Live_repl=2  [DatanodeInfoWithStorage[172.19.0.5:9866,DS-3c024471-1957-4924-bf64-5d2477637c95,DISK], DatanodeInfoWithStorage[172.19.0.4:9866,DS-bdb4f6d8-016b-4539-91ab-9f6118183171,DISK]]
- Under-replicated blocks:	6 (85.71429 %)
+0. blk_1073741825_1001 len=8167592 Live_repl=2  [DatanodeInfoWithStorage[172.19.0.4:9866,DS-bdb4f6d8-016b-4539-91ab-9f6118183171,DISK], DatanodeInfoWithStorage[172.19.0.5:9866,DS-3c024471-1957-4924-bf64-5d2477637c95,DISK]]
+ Under-replicated blocks:	0 (0.0 %)
  Average block replication:	2.0
  Missing blocks:		0
  Corrupt blocks:		0
@@ -13,7 +13,7 @@ The filesystem under path '/data' is HEALTHY
 
 == 2. Stop one datanode ==
 Waiting for the namenode to declare it dead (about 1 minute with the heartbeat settings in docker-compose.yml)...
-Declared dead after 71s
+Declared dead after 61s
 Live datanodes (1):
 Dead datanodes (1):
 
@@ -21,8 +21,8 @@ Dead datanodes (1):
 Raw CSV line count (expected 66914 = 66913 rows + 1 header):
 66914
 Cleaned Parquet: bytes read back vs size stored:
-1458361
-1458361  4375083  /data/clean/gtfs_clean
+1463218
+1458361  2916722  /data/clean/gtfs_clean
 Filesystem check with one node down (blocks now under-replicated, none missing):
  Under-replicated blocks:	7 (100.0 %)
  Average block replication:	1.0
@@ -31,10 +31,10 @@ Filesystem check with one node down (blocks now under-replicated, none missing):
 The filesystem under path '/data' is HEALTHY
 
 == 4. Restart the datanode ==
-Back online after 12s
+Back online after 13s
 Live datanodes (2):
 Filesystem check after recovery:
- Under-replicated blocks:	6 (85.71429 %)
+ Under-replicated blocks:	0 (0.0 %)
  Average block replication:	2.0
  Missing blocks:		0
  Corrupt blocks:		0
