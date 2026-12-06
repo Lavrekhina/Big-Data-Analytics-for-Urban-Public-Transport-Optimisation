@@ -13,6 +13,10 @@ services:
       CORE-SITE.XML_fs.defaultFS: "hdfs://namenode:9000"
       HDFS-SITE.XML_dfs.namenode.name.dir: "/tmp/hadoop-root/dfs/name"
       HDFS-SITE.XML_dfs.replication: "2"
+      # fast failure detection for the failover test: a datanode is declared dead after
+      # 2 x recheck-interval + 10 x heartbeat = 2 x 15 s + 10 x 3 s = 60 s (default about 10.5 min)
+      HDFS-SITE.XML_dfs.namenode.heartbeat.recheck-interval: "15000"
+      HDFS-SITE.XML_dfs.heartbeat.interval: "3"
     volumes:
       - namenode_data:/tmp/hadoop-root/dfs/name
   datanode:
@@ -27,6 +31,7 @@ services:
       CORE-SITE.XML_fs.defaultFS: "hdfs://namenode:9000"
       HDFS-SITE.XML_dfs.datanode.data.dir: "/tmp/hadoop-root/dfs/data"
       HDFS-SITE.XML_dfs.replication: "2"
+      HDFS-SITE.XML_dfs.heartbeat.interval: "3"
     volumes:
       - datanode_data:/tmp/hadoop-root/dfs/data
   datanode2:
@@ -41,6 +46,7 @@ services:
       CORE-SITE.XML_fs.defaultFS: "hdfs://namenode:9000"
       HDFS-SITE.XML_dfs.datanode.data.dir: "/tmp/hadoop-root/dfs/data"
       HDFS-SITE.XML_dfs.replication: "2"
+      HDFS-SITE.XML_dfs.heartbeat.interval: "3"
     volumes:
       - datanode2_data:/tmp/hadoop-root/dfs/data
   jupyter:

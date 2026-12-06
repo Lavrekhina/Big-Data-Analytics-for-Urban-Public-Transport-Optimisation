@@ -21,7 +21,7 @@ statistical and Bayesian analysis, a Dash dashboard, a Bokeh chart and D3.js vis
 | `notebooks/dashboard_data/` | Small CSV aggregates exported from Spark (median SRI per route, route x hour and segment) |
 | `dashboard/app.py` | Dash dashboard (hotspot heatmap, route efficiency, hourly congestion mix) |
 | `d3/index.html`, `d3/network.html` | D3.js route efficiency bubble chart and congestion network map |
-| `docs/` | HDFS evidence: `fsck` report and failover test |
+| `docs/` | HDFS evidence: `fsck` report, failover test script and its output |
 
 ## Requirements
 - Docker Desktop with Docker Compose v2 (allocate at least 4 GB memory; 6 GB or more recommended)
@@ -76,6 +76,10 @@ python3 -m http.server 8000
 ```
 docker compose exec namenode hdfs dfsadmin -report
 docker compose exec namenode hdfs fsck /data
+```
+Failover test (stops one datanode, waits until it is declared dead, reads the data, restarts it), from the project root:
+```
+bash docs/hdfs_failover.sh | tee docs/hdfs_failover.txt
 ```
 
 ### Stop the cluster
