@@ -11,21 +11,22 @@ statistical and Bayesian analysis, a Dash dashboard, a Bokeh chart and D3.js vis
 |---|---|
 | `docker/docker-compose.yml` | HDFS namenode, 2 datanodes, Jupyter (PySpark 3.5) |
 | `notebooks/01_data_cleaning.ipynb` | Ingest from HDFS, type casting, `trip_id` parsing, missing-value removal, 3–120 km/h speed filter, `time_window` from arrival time, Parquet output |
-| `notebooks/02_eda.ipynb` | EDA, RDD step (segments per route), Spark SQL queries, charts |
-| `notebooks/03_model.ipynb` | MLlib congestion classifier (RF tuned with grouped 3-fold CrossValidator vs logistic regression vs majority baseline, class weights, per-class F1) and speed regression (RF vs linear vs baseline), on a train/test split grouped by segment |
+| `notebooks/02_eda.ipynb` | EDA, RDD step (segments per route), Spark SQL queries, charts, delay time series (delay vs segment median in 5-minute bins) |
+| `notebooks/03_model.ipynb` | MLlib congestion classifier (RF tuned with grouped 3-fold CrossValidator vs logistic regression vs majority baseline, class weights, per-class F1) and speed regression (RF vs linear vs baseline), on a train/test split grouped by segment, confusion matrix heatmap |
 | `notebooks/04_stats.ipynb` | Kruskal-Wallis, chi-square, post-hoc Mann-Whitney per route with Holm correction, Spearman correlations (seaborn heatmap), Bayesian Beta-Binomial models |
-| `notebooks/05_export.ipynb` | Aggregates for the dashboard and D3, time-window partitioned Parquet |
+| `notebooks/05_export.ipynb` | Aggregates for the dashboard and D3, time-window partitioned Parquet, timing of caching and partition pruning |
 | `notebooks/06_python_stack.ipynb` | Dask parallel ingest, seaborn charts, scikit-learn baseline |
 | `notebooks/07_bokeh.ipynb` | Bokeh interactive chart: route speed vs median SRI per time window (dropdown, hover, zoom), saved to `notebooks/figures/bokeh_route_windows.html` |
 | `notebooks/figures/` | Saved figures used in the report |
 | `notebooks/dashboard_data/` | Small CSV aggregates exported from Spark (median SRI per route, route x hour and segment) |
 | `dashboard/app.py` | Dash dashboard (hotspot heatmap, route efficiency, hourly congestion mix) |
 | `d3/index.html`, `d3/network.html` | D3.js route efficiency bubble chart and congestion network map |
-| `docs/` | HDFS evidence: `fsck` report, failover test script and its output |
+| `docs/` | HDFS evidence: `fsck` report, failover test script and its output; `container_versions.txt` (library versions inside the Jupyter container) |
 
 ## Requirements
 - Docker Desktop with Docker Compose v2 (allocate at least 4 GB memory; 6 GB or more recommended)
-- Python 3.11+ on the host for the dashboard (`pip install -r requirements.txt`)
+- Python 3.11+ on the host for the dashboard (`pip install -r requirements.txt`, versions pinned)
+- Notebook libraries come from the `jupyter/pyspark-notebook:spark-3.5.0` image; exact versions are in `docs/container_versions.txt`
 - `gtfs-data.csv` in `data/` (not committed; see `.gitignore`)
 
 ## How to run
