@@ -14,9 +14,9 @@
 </head>
 <body>
 <h2>Congestion hotspots across the bus network</h2>
-<p>Dots are stops, lines are segments between consecutive stops. Line colour = average SRI (red = congested),
+<p>Dots are stops, lines are segments between consecutive stops. Line colour = median SRI (red = congested),
    line width = number of observations. Drag stops, scroll to zoom, hover a segment for details.</p>
-<label>Show segments with average SRI above: <span id="sriVal">3</span></label><br>
+<label>Show segments with median SRI above: <span id="sriVal">3</span></label><br>
 <input type="range" id="minSri" min="-10" max="8" step="1" value="3" style="width:300px">
 <div id="chart"></div>
 <div class="tip" id="tip"></div>
@@ -44,9 +44,9 @@ d3.csv("../notebooks/dashboard_data/segments.csv", d3.autoType).then(segs => {
     .force("y", d3.forceY(H / 2).strength(0.03));
 
   const link = zoomLayer.append("g").selectAll("line").data(segs).join("line")
-    .attr("stroke", d => color(d.avg_sri)).attr("stroke-width", d => width(d.n))
+    .attr("stroke", d => color(d.median_sri)).attr("stroke-width", d => width(d.n))
     .on("mouseover", (event, d) => tip.style("opacity", 1).html(
-        `<b>${d.source} &rarr; ${d.target}</b><br>Avg SRI: ${d.avg_sri.toFixed(2)}<br>` +
+        `<b>${d.source} &rarr; ${d.target}</b><br>Median SRI: ${d.median_sri.toFixed(2)}<br>` +
         `Avg speed: ${d.avg_speed.toFixed(1)} km/h<br>Heavy congestion: ${(d.heavy_share * 100).toFixed(0)}%<br>` +
         `Observations: ${d.n}<br>Routes: ${d.routes}`))
     .on("mousemove", e => tip.style("left", (e.pageX + 12) + "px").style("top", (e.pageY - 20) + "px"))
@@ -67,8 +67,8 @@ d3.csv("../notebooks/dashboard_data/segments.csv", d3.autoType).then(segs => {
 
   function filter(v) {
     d3.select("#sriVal").text(v);
-    link.attr("opacity", d => d.avg_sri >= v ? 1 : 0.06)
-        .attr("stroke-width", d => d.avg_sri >= v ? width(d.n) + 1.5 : width(d.n));
+    link.attr("opacity", d => d.median_sri >= v ? 1 : 0.06)
+        .attr("stroke-width", d => d.median_sri >= v ? width(d.n) + 1.5 : width(d.n));
   }
   filter(3);
   d3.select("#minSri").on("input", function () { filter(+this.value); });

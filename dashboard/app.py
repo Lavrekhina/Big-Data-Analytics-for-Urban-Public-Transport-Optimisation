@@ -23,18 +23,18 @@ COLOURS = {"Very smooth": "#1a9850", "Smooth": "#91cf60",
 
 def heatmap_figure(top):
     hm = route_hour[route_hour["route_no"].isin(top["route_no"])]
-    pivot = (hm.pivot_table(index="route_no", columns="dep_hour", values="avg_sri")
+    pivot = (hm.pivot_table(index="route_no", columns="dep_hour", values="median_sri")
                .reindex(top["route_no"]))
     z = pivot.astype(object).where(pivot.notna(), None).values.tolist()
     return {
         "data": [{
             "type": "heatmap", "z": z,
             "x": [str(c) for c in pivot.columns], "y": list(pivot.index),
-            "colorscale": "Reds", "colorbar": {"title": {"text": "Avg SRI"}},
-            "hovertemplate": "Route %{y}<br>Hour %{x}:00<br>Avg SRI %{z:.2f}<extra></extra>",
+            "colorscale": "Reds", "colorbar": {"title": {"text": "Median SRI"}},
+            "hovertemplate": "Route %{y}<br>Hour %{x}:00<br>Median SRI %{z:.2f}<extra></extra>",
         }],
         "layout": {
-            "title": {"text": "Congestion hotspots: average SRI by route and hour"},
+            "title": {"text": "Congestion hotspots: median SRI by route and hour"},
             "xaxis": {"title": {"text": "Departure hour"}, "type": "category"},
             "yaxis": {"title": {"text": "Route"}, "type": "category", "autorange": "reversed"},
             "height": 500,
@@ -43,20 +43,20 @@ def heatmap_figure(top):
 
 
 def routes_figure(top):
-    t = top.sort_values("avg_sri")
+    t = top.sort_values("median_sri")
     return {
         "data": [{
             "type": "bar", "orientation": "h",
-            "x": t["avg_sri"].round(2).tolist(), "y": t["route_no"].tolist(),
+            "x": t["median_sri"].round(2).tolist(), "y": t["route_no"].tolist(),
             "customdata": t[["avg_speed", "heavy_share", "n"]].round(3).values.tolist(),
-            "hovertemplate": ("Route %{y}<br>Avg SRI %{x:.2f}<br>Avg speed %{customdata[0]:.1f} km/h"
+            "hovertemplate": ("Route %{y}<br>Median SRI %{x:.2f}<br>Avg speed %{customdata[0]:.1f} km/h"
                               "<br>Heavy congestion %{customdata[1]:.1%}<br>Segments %{customdata[2]}"
                               "<extra></extra>"),
             "marker": {"color": "#d73027"},
         }],
         "layout": {
             "title": {"text": "Route efficiency: most congested routes"},
-            "xaxis": {"title": {"text": "Average SRI (higher = more congested)"}},
+            "xaxis": {"title": {"text": "Median SRI (higher = more congested)"}},
             "yaxis": {"title": {"text": "Route"}, "type": "category"},
             "height": 500,
         },
@@ -101,7 +101,7 @@ app.layout = html.Div(style={"fontFamily": "sans-serif", "margin": "20px"}, chil
 @app.callback(Output("heatmap", "figure"), Output("routes_bar", "figure"),
               Input("min_n", "value"), Input("top_k", "value"))
 def update(min_n, top_k):
-    top = routes[routes["n"] >= min_n].nlargest(top_k, "avg_sri")
+    top = routes[routes["n"] >= min_n].nlargest(top_k, "median_sri")
     return heatmap_figure(top), routes_figure(top)
 
 

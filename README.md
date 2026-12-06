@@ -18,7 +18,7 @@ statistical and Bayesian analysis, a Dash dashboard, a Bokeh chart and D3.js vis
 | `notebooks/06_python_stack.ipynb` | Dask parallel ingest, seaborn charts, scikit-learn baseline |
 | `notebooks/07_bokeh.ipynb` | Bokeh interactive chart: route speed vs median SRI per time window (dropdown, hover, zoom), saved to `notebooks/figures/bokeh_route_windows.html` |
 | `notebooks/figures/` | Saved figures used in the report |
-| `notebooks/dashboard_data/` | Small CSV aggregates exported from Spark |
+| `notebooks/dashboard_data/` | Small CSV aggregates exported from Spark (median SRI per route, route x hour and segment) |
 | `dashboard/app.py` | Dash dashboard (hotspot heatmap, route efficiency, hourly congestion mix) |
 | `d3/index.html`, `d3/network.html` | D3.js route efficiency bubble chart and congestion network map |
 | `docs/` | HDFS evidence: `fsck` report and failover test |
