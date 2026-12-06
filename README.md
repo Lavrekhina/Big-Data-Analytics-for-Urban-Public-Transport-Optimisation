@@ -77,6 +77,10 @@ python3 -m http.server 8000
 docker compose exec namenode hdfs dfsadmin -report
 docker compose exec namenode hdfs fsck /data
 ```
+Spark writes with replication 2 (`spark.hadoop.dfs.replication` in notebooks 01 and 05). Parquet written before that setting can be fixed with:
+```
+docker compose exec namenode hdfs dfs -setrep -w 2 /data
+```
 Failover test (stops one datanode, waits until it is declared dead, reads the data, restarts it), from the project root:
 ```
 bash docs/hdfs_failover.sh | tee docs/hdfs_failover.txt
