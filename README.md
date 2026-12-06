@@ -13,7 +13,7 @@ statistical and Bayesian analysis, a Dash dashboard, a Bokeh chart and D3.js vis
 | `notebooks/01_data_cleaning.ipynb` | Ingest from HDFS, type casting, `trip_id` parsing, missing-value removal, 3–120 km/h speed filter, `time_window` from arrival time, Parquet output |
 | `notebooks/02_eda.ipynb` | EDA, RDD step (segments per route), Spark SQL queries, charts |
 | `notebooks/03_model.ipynb` | MLlib congestion classifier (RF tuned with grouped 3-fold CrossValidator vs logistic regression vs majority baseline, class weights, per-class F1) and speed regression (RF vs linear vs baseline), on a train/test split grouped by segment |
-| `notebooks/04_stats.ipynb` | Kruskal-Wallis, chi-square, Mann-Whitney, Spearman correlations (seaborn heatmap), Bayesian Beta-Binomial models |
+| `notebooks/04_stats.ipynb` | Kruskal-Wallis, chi-square, post-hoc Mann-Whitney per route with Holm correction, Spearman correlations (seaborn heatmap), Bayesian Beta-Binomial models |
 | `notebooks/05_export.ipynb` | Aggregates for the dashboard and D3, time-window partitioned Parquet |
 | `notebooks/06_python_stack.ipynb` | Dask parallel ingest, seaborn charts, scikit-learn baseline |
 | `notebooks/07_bokeh.ipynb` | Bokeh interactive chart: route speed vs median SRI per time window (dropdown, hover, zoom), saved to `notebooks/figures/bokeh_route_windows.html` |
@@ -89,6 +89,7 @@ docker compose down -v     # also deletes HDFS volumes
 - Classifier (tuned RF, class-weighted, no SRI/speed leakage, split grouped by segment): accuracy 0.343, weighted F1 0.352, macro F1 0.326 vs majority baseline accuracy 0.368, macro F1 0.134. A random row split gives 0.408 accuracy, so segment leakage inflates scores
 - Regression (RF, speed, grouped split): RMSE 15.76 km/h vs 16.12 baseline, R² 0.044
 - Route effect on SRI (Kruskal-Wallis ε² = 0.087) is about 7x the time-window effect on speed (ε² ≈ 0.012)
+- Post-hoc (each route vs the rest, Mann-Whitney, Holm-corrected): 41 of 169 routes significantly more congested, 43 less; route 111 has the largest effect (rank-biserial 0.43)
 - Route 111: P(heavy congestion) = 41% [95% CrI 37–45%], the highest of all routes
 
 ## Notes
