@@ -29,7 +29,7 @@ d3.csv("../notebooks/dashboard_data/routes.csv", d3.autoType).then(data => {
   data.forEach(d => d.route_no = String(d.route_no));
   const base = data.filter(d => d.n >= 50);
   const x = d3.scaleLinear().domain(d3.extent(base, d => d.avg_speed)).nice().range([0, w]);
-  const y = d3.scaleLinear().domain([-10, 6]).range([h, 0]).clamp(true);
+  const y = d3.scaleLinear().domain([-8, 5]).range([h, 0]).clamp(true);
   const r = d3.scaleSqrt().domain([0, d3.max(data, d => d.n)]).range([2, 22]);
   const color = d3.scaleSequential(d3.interpolateReds).domain([0, d3.max(data, d => d.heavy_share)]);
 
@@ -37,7 +37,7 @@ d3.csv("../notebooks/dashboard_data/routes.csv", d3.autoType).then(data => {
   g.append("g").call(d3.axisLeft(y));
   g.append("text").attr("x", w / 2).attr("y", h + 40).attr("text-anchor", "middle").text("Average speed (km/h)");
   g.append("text").attr("transform", "rotate(-90)").attr("x", -h / 2).attr("y", -45)
-   .attr("text-anchor", "middle").text("Average SRI (higher = more congested)");
+   .attr("text-anchor", "middle").text("Median SRI (higher = more congested)");
 
   function draw(minN) {
     const shown = data.filter(d => d.n >= minN);
@@ -48,11 +48,11 @@ d3.csv("../notebooks/dashboard_data/routes.csv", d3.autoType).then(data => {
         update => update,
         exit => exit.transition().duration(300).attr("r", 0).remove()
       )
-      .attr("cx", d => x(d.avg_speed)).attr("cy", d => y(d.avg_sri))
+      .attr("cx", d => x(d.avg_speed)).attr("cy", d => y(d.median_sri))
       .attr("fill", d => color(d.heavy_share)).attr("opacity", 0.8)
       .on("mouseover", (event, d) => tip.style("opacity", 1).html(
           `<b>Route ${d.route_no}</b><br>Speed: ${d.avg_speed.toFixed(1)} km/h<br>` +
-          `SRI: ${d.avg_sri.toFixed(2)}<br>Heavy congestion: ${(d.heavy_share * 100).toFixed(1)}%<br>Segments: ${d.n}`))
+          `Median SRI: ${d.median_sri.toFixed(2)}<br>Heavy congestion: ${(d.heavy_share * 100).toFixed(1)}%<br>Segments: ${d.n}`))
       .on("mousemove", event => tip.style("left", (event.pageX + 12) + "px").style("top", (event.pageY - 20) + "px"))
       .on("mouseout", () => tip.style("opacity", 0));
   }
