@@ -44,6 +44,8 @@ docker compose cp ../data/gtfs-data.csv namenode:/tmp/
 docker compose exec namenode hdfs dfs -mkdir -p /data/raw
 docker compose exec namenode hdfs dfs -put -f /tmp/gtfs-data.csv /data/raw/
 docker compose exec namenode hdfs dfs -setrep -w 2 /data/raw/gtfs-data.csv
+# let the Jupyter user (jovyan) write the cleaned data under /data
+docker compose exec namenode hdfs dfs -chown -R jovyan /data
 ```
 For notebook 06 (Dask), also copy the CSV where Jupyter can see it:
 ```
